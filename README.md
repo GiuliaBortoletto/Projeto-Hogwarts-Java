@@ -48,17 +48,4 @@ Também é possível abrir o `pom.xml` no IntelliJ como projeto Maven, configura
 
 4. Escolha a categoria, preencha o formulário, clique em Cadastrar e consulte os registros.
 
-## Publicação
-
-Crie um repositório público vazio no GitHub chamado `hogwarts-registry` e execute na raiz do projeto:
-
-```bash
-git init
-git add .
-git commit -m "Implementa cadastro do mundo bruxo"
-git branch -M main
-git remote add origin https://github.com/SEU-USUARIO/hogwarts-registry.git
-git push -u origin main
-```
-
 Projeto acadêmico não oficial, inspirado no universo fictício de Harry Potter.

@@ -1,0 +1,9 @@
+digraph UML { graph [rankdir=BT, bgcolor="white", nodesep=0.35]; node [shape=record,fontname="Arial",fontsize=11]; edge [arrowhead=empty];
+Pessoa [label="{«abstract»\nPessoa|- nome: String\l- idade: int\l- genero: String\l|+ getTipo(): String\l}"];
+Trouxa [label="{Trouxa|- profissao: String\l- saberSobreMagia: boolean\l- hobbie: String\l- ceticismo: int\l|+ getTipo(): String\l}"];
+Bruxo [label="{«abstract»\nBruxo|- patrono: String\l- casa: Casa\l- nucleoVarinha: String\l- sangue: Sangue\l- pet: String\l- bichoPapao: String\l- comensalDaMorte: boolean\l|+ getTipo(): String\l}"];
+Aluno [label="{Aluno|- anoEscolar: int\l|+ getTipo(): String\l}"];
+Professor [label="{Professor|- disciplina: String\l|+ getTipo(): String\l}"];
+Funcionario [label="{Funcionario|- cargo: String\l|+ getTipo(): String\l}"];
+Trouxa -> Pessoa; Bruxo -> Pessoa; Aluno -> Bruxo; Professor -> Bruxo; Funcionario -> Bruxo;
+RepositorioPessoa [label="{«interface»\nRepositorioPessoa|+ cadastrar(Pessoa): void\l+ listar(): List<String>\l}"]; PessoaDAO [label="{PessoaDAO|+ cadastrar(Pessoa): void\l+ listar(): List<String>\l}"]; PessoaDAO -> RepositorioPessoa [style=dashed]; PessoaDAO -> Pessoa [arrowhead=vee,style=dashed]; TelaCadastro -> RepositorioPessoa [arrowhead=vee]; PessoaDAO -> Conexao [arrowhead=vee,style=dashed]; Main -> TelaCadastro [arrowhead=vee,style=dashed]; Main -> PessoaDAO [arrowhead=vee,style=dashed]; Casa [label="{«enum» Casa|GRIFINORIA\lSONSERINA\lCORVINAL\lLUFA_LUFA\lSEM_CASA\l}"]; Sangue [label="{«enum» Sangue|PURO\lMESTICO\lNASCIDO_TROUXA\l}"]; Bruxo -> Casa [arrowhead=vee]; Bruxo -> Sangue [arrowhead=vee]; }
